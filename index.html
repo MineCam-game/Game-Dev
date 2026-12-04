@@ -14,10 +14,6 @@
 })();
 </script>
 <style>
-/* ============================================================
-   Shared design system — light default, dark via data-theme
-   ============================================================ */
-
 :root {
   --bg: #ffffff;
   --bg-soft: #f6f7f9;
@@ -29,24 +25,11 @@
   --line-2: #d3d7de;
   --accent: #2563eb;
   --accent-ink: #ffffff;
-  --accent-soft: #eef3ff;
-  --ok: #047857;
-  --ok-soft: #e7f6ef;
-  --warn: #a16207;
-  --warn-soft: #fdf6e3;
-  --code-bg: #0b0f17;
-  --code-ink: #dbe4ee;
-  --code-line: #1b2431;
-  --chart-bg: #0b1220;
-  --chart-line: #1b2536;
-  --shadow-sm: 0 1px 2px rgba(11, 13, 16, .05);
-  --shadow-md: 0 6px 20px -8px rgba(11, 13, 16, .16), 0 1px 2px rgba(11, 13, 16, .05);
   --radius: 10px;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   color-scheme: light;
 }
-
 html[data-theme="dark"] {
   --bg: #0a0c0f;
   --bg-soft: #12151a;
@@ -58,50 +41,21 @@ html[data-theme="dark"] {
   --line-2: #2c333d;
   --accent: #7aa2ff;
   --accent-ink: #0a0c0f;
-  --accent-soft: #141c2a;
-  --ok: #4ade80;
-  --ok-soft: #10231a;
-  --warn: #fbbf24;
-  --warn-soft: #241d0c;
-  --code-bg: #06080b;
-  --code-ink: #d7e0ea;
-  --code-line: #1a212a;
-  --chart-bg: #0b1220;
-  --chart-line: #1b2536;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5);
-  --shadow-md: 0 12px 34px -14px rgba(0, 0, 0, .75);
   color-scheme: dark;
 }
-
-/* ---------- base ---------- */
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.62;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--sans); font-size: 16px; line-height: 1.62;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
 ::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
-
 h1, h2, h3, h4 { margin: 0; font-weight: 650; letter-spacing: -0.014em; line-height: 1.28; }
-p { margin: 0 0 1em; max-width: 76ch; }
-ul, ol { margin: 0 0 1.1em; padding-left: 1.35em; max-width: 76ch; }
-li { margin: .32em 0; }
-li::marker { color: var(--ink-3); }
-
 a { color: var(--accent); text-decoration: none; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { text-decoration: underline; }
-
-hr { border: 0; border-top: 1px solid var(--line); margin: 2.2rem 0; }
-
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
-/* ---------- top bar ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 40;
   background: color-mix(in srgb, var(--bg) 86%, transparent);
@@ -120,163 +74,29 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.2rem 0; }
 .themeToggle {
   margin: 0; width: 32px; height: 32px; padding: 0; border-radius: 8px;
   display: inline-flex; align-items: center; justify-content: center;
-  background: transparent; border: 1px solid transparent; color: var(--ink-2);
-  font-size: .95rem; cursor: pointer;
+  background: transparent; border: 1px solid transparent; color: var(--ink-2); cursor: pointer;
 }
 .themeToggle:hover { background: var(--bg-soft); border-color: var(--line); color: var(--ink); }
 html[data-theme="light"] .iconMoon { display: none; }
 html[data-theme="dark"] .iconSun { display: none; }
 
-/* ---------- page shell ---------- */
 .wrap { max-width: 940px; margin: 0 auto; padding: 44px 24px 72px; }
-
 .pageHead { padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
 .pageHead h1 { font-size: clamp(1.75rem, 1.45rem + 1.1vw, 2.15rem); }
 .lede { margin: .55em 0 0; color: var(--ink-2); font-size: 1.03rem; max-width: 70ch; }
 
-/* section labels: <h4> is used as the eyebrow on every page */
 h4 {
-  margin: 2.4em 0 .85em;
+  margin: 2.2em 0 .85em;
   font-size: .74rem; font-weight: 700; letter-spacing: .085em; text-transform: uppercase;
   color: var(--ink-3);
 }
-h4 + * { margin-top: 0; }
-h3 { font-size: 1.1rem; }
+h4:first-of-type { margin-top: 0; }
 
-/* ---------- controls ---------- */
-input[type=number], input[type=text], input[type=search], select, textarea {
-  background: var(--panel); color: var(--ink);
-  border: 1px solid var(--line-2); border-radius: 8px;
-  padding: 8px 10px; font: inherit; font-size: .92rem;
-  margin: 3px 6px 3px 0; max-width: 100%;
-  box-shadow: inset 0 1px 1px rgba(11, 13, 16, .03);
-  transition: border-color .12s ease, box-shadow .12s ease;
-}
-input[type=number]:focus, input[type=text]:focus, select:focus, textarea:focus {
-  outline: none; border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
-}
-select { padding-right: 26px; }
-input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; margin-right: 5px; vertical-align: -2px; }
-
-input[type=button], button, input[type=submit], input[type=reset] {
-  font: inherit; font-size: .9rem; font-weight: 560; line-height: 1.2;
-  cursor: pointer; color: var(--ink);
-  background: var(--panel);
-  border: 1px solid var(--line-2); border-radius: 8px;
-  padding: 9px 14px; margin: 5px 7px 5px 0;
-  box-shadow: var(--shadow-sm);
-  transition: background .12s ease, border-color .12s ease, color .12s ease, transform .06s ease;
-}
-input[type=button]:hover, button:hover, input[type=submit]:hover, input[type=reset]:hover {
-  border-color: var(--ink-3); background: var(--bg-soft);
-}
-input[type=button]:active, button:active, input[type=submit]:active, input[type=reset]:active { transform: translateY(1px); }
-input[type=button]:disabled, button:disabled {
-  cursor: default; transform: none;
-  background: var(--bg-soft); border-color: var(--line-2); color: var(--ink-3);
-  box-shadow: none;
-}
-input.primary:disabled, button.primary:disabled { color: var(--ink-3); }
-input.primary, button.primary, input[type=submit] {
-  background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
-  font-weight: 600; box-shadow: 0 1px 2px rgba(37, 99, 235, .3);
-}
-input.primary:hover, button.primary:hover, input[type=submit]:hover {
-  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
-  border-color: color-mix(in srgb, var(--accent) 88%, var(--ink));
-}
-input[type=reset] { background: transparent; box-shadow: none; color: var(--ink-2); }
-label { font-size: .92rem; color: var(--ink-2); }
-
-/* ---------- code ---------- */
-code {
-  font-family: var(--mono); font-size: .855em;
-  background: var(--bg-soft); color: var(--ink);
-  border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px;
-  white-space: nowrap;
-}
-pre {
-  background: var(--code-bg); color: var(--code-ink);
-  border: 1px solid var(--code-line); border-radius: var(--radius);
-  padding: 15px 17px; margin: 0 0 1.2em;
-  font-family: var(--mono); font-size: .84rem; line-height: 1.68;
-  overflow-x: auto; tab-size: 2;
-}
-pre code {
-  background: none; border: 0; padding: 0; border-radius: 0;
-  color: inherit; font-size: inherit; white-space: pre;
-}
-.originalPrompt { white-space: pre-wrap; overflow-wrap: anywhere; }
-
-/* ---------- output panels ---------- */
-[id^="myDiv"], .outPanel {
-  background: var(--bg-soft);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  margin: 14px 0;
-  min-height: 26px;
-  overflow-x: auto;
-  font-size: .95rem;
-}
-[id^="myDiv"] code, .outPanel code { background: var(--panel); }
-
-/* ---------- tables ---------- */
-table { width: 100%; border-collapse: collapse; margin: 4px 0 20px; font-size: .92rem; }
-th {
-  text-align: left; font-size: .715rem; font-weight: 700; letter-spacing: .07em;
-  text-transform: uppercase; color: var(--ink-3);
-  padding: 0 12px 8px; border-bottom: 1px solid var(--line-2);
-  vertical-align: bottom;
-}
-td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
-td code { color: var(--ink); }
-tr:last-child td { border-bottom: 0; }
-th:first-child, td:first-child { padding-left: 0; }
-th:last-child, td:last-child { padding-right: 0; }
-
-/* ---------- callouts ---------- */
-.note {
-  background: var(--warn-soft);
-  border: 1px solid color-mix(in srgb, var(--warn) 26%, var(--line));
-  border-left: 3px solid var(--warn);
-  border-radius: 8px;
-  padding: 12px 15px; margin: 20px 0;
-  font-size: .93rem; color: var(--ink-2);
-}
-.note b { color: var(--ink); }
-.note code { background: color-mix(in srgb, var(--panel) 70%, transparent); }
-
-.hint { color: var(--ink-3); font-size: .93rem; }
-.small { font-size: .875rem; color: var(--ink-3); }
-
-/* highlight marks used inside generated output */
-.hl { color: var(--accent); font-weight: 600; }
-.hl-ok { color: var(--ok); font-weight: 600; }
-.hl-warn { color: var(--warn); font-weight: 600; }
-
-/* ---------- data / canvas panels (always dark, like a code block) ---------- */
-.chartBox {
-  background: var(--chart-bg);
-  border: 1px solid var(--chart-line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  margin: 0;
-}
-.chartTall { height: 340px; }
-.chartMid { height: 300px; }
-.chartSmall { height: 240px; }
-.chartRow { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; margin: 16px 0; }
-.chartRow > * { flex: 1 1 300px; min-width: 0; }
-
-/* ---------- index list ---------- */
 .indexList { border-top: 1px solid var(--line); margin: 6px 0 30px; }
 .indexRow {
-  display: grid; grid-template-columns: 42px 1fr auto; gap: 5px 14px;
-  align-items: baseline;
-  padding: 12px 10px; margin: 0; border-bottom: 1px solid var(--line);
-  color: inherit; transition: background .1s ease;
+  display: grid; grid-template-columns: 60px 1fr auto; gap: 5px 14px;
+  align-items: baseline; padding: 12px 10px; margin: 0;
+  border-bottom: 1px solid var(--line); color: inherit; transition: background .1s ease;
 }
 .indexRow:hover { background: var(--bg-soft); text-decoration: none; }
 .indexRow:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -289,66 +109,22 @@ th:last-child, td:last-child { padding-right: 0; }
 .tag {
   font-size: .7rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
   color: var(--ink-3); background: var(--bg-soft);
-  border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px;
-  white-space: nowrap;
+  border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; white-space: nowrap;
 }
 
 .siteFoot {
   display: flex; justify-content: space-between; align-items: center; gap: 14px;
   flex-wrap: wrap; margin-top: 40px; padding-top: 18px;
-  border-top: 1px solid var(--line);
-  font-size: .82rem; color: var(--ink-3);
+  border-top: 1px solid var(--line); font-size: .82rem; color: var(--ink-3);
 }
 .siteFoot a { color: var(--ink-3); }
 .siteFoot a:hover { color: var(--accent); }
 
-/* ---------- event-demo helpers ---------- */
-.eventRow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 4px 0 6px; }
-.myPad {
-  width: 190px; height: 84px;
-  border: 1px dashed var(--line-2); border-radius: var(--radius);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--ink-3); background: var(--panel);
-  user-select: none; touch-action: none; cursor: pointer;
-  text-align: center; font-size: .86rem; padding: 8px;
-}
-.myPad:hover { border-color: var(--accent); color: var(--accent); }
-.myChip {
-  display: inline-block;
-  background: var(--bg-soft); border: 1px solid var(--line-2); border-radius: 999px;
-  padding: 7px 16px; margin: 0; cursor: grab; user-select: none;
-  font-size: .9rem; color: var(--ink); box-shadow: var(--shadow-sm);
-}
-.myChip:hover { border-color: var(--accent); color: var(--accent); }
-.log {
-  font-family: var(--mono); font-size: .82rem; line-height: 1.75;
-  max-height: 168px; overflow-y: auto;
-}
-.log .n { color: var(--ink-3); margin-right: 6px; }
-
-/* ---------- forms inside demos ---------- */
-form { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; }
-
-/* ---------- responsive ---------- */
 @media (max-width: 640px) {
   .wrap { padding: 32px 18px 56px; }
   .topbarInner { padding: 0 18px; }
-  .indexRow { grid-template-columns: 34px 1fr; }
+  .indexRow { grid-template-columns: 52px 1fr; }
   .tags { display: none; }
-  th:first-child, td:first-child { padding-left: 0; }
-}
-
-/* ---------- motion / print ---------- */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; animation: none !important; }
-}
-@media print {
-  .topbar, .themeToggle { display: none !important; }
-  body { background: #fff; color: #000; }
-  .wrap { max-width: none; padding: 0; }
-  pre, .chartBox { border: 1px solid #ccc; }
-  a { color: #000; text-decoration: underline; }
 }
 </style>
 </head>
@@ -376,27 +152,128 @@ form { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; }
 </header>
 
 <main class="wrap">
-<ul>
-<li><a href="https://github.com/MineCam-game/Game-Dev">My Github: https://github.com/MineCam-game/Game-Dev</a></li>
-<li><a href="t1a02-List-threejs-river.html">t1a02-List-threejs-river.html</a></li>
-<li><a href="t1a04-mandelbrot-prompt-river.html">t1a04-mandelbrot-prompt-river.html</a></li>
-<li><a href="t1a05-input-output-by-river.html">t1a05-input-output-by-river.html</a></li>
-<li><a href="t1a06-proper-and-variables-river.html">t1a06-proper-and-variables-river.html</a></li>
-<li><a href="t1a07-decisions-by-river.html">t1a07-decisions-by-river.html</a></li>
-<li><a href="t1a08-loops-by-river2.html"t1a08-loops-by-river2.html</a></li>
-<li><a href="t1a09-functions-by-river.html">t1a09-functions-by-river.html</a></li>
-<li><a href="t1a10-events-by-river.html"t1a10-events-by-river.html</a></li>
-<li><a href="t1a11-arrays-river.html">t1a11-arrays-river.html</a></li>
-<li><a href="t1a12-objects-river.html">t1a12-objects-river.html</a></li>
-<li><a href="t1a13-Classes-by-River.html"t1a13-Classes-by-River.html</a></li>
-<li><a href="t1a14-extend-class-by-river.html">t1a14-extend-class-by-river.html</a></li>
-<li><a href="t1a03-plotlyjs-river.html"t1a03-plotlyjs-river.html</a></li>
-</ul>
+  <div class="pageHead">
+    <h1>Web Assignments</h1>
+    <p class="lede">Term 1 &amp; Term 2 web development and game-dev assignments · <a href="https://github.com/MineCam-game/Game-Dev">GitHub Repository</a></p>
+  </div>
 
-<footer class="siteFoot">
-  <span>River · <a href="https://github.com/MineCam-game/Game-Dev">GitHub</a></span>
-  <span>t1a02 – t1a14</span>
-</footer>
+  <h4>Term 1</h4>
+  <div class="indexList">
+    <a class="indexRow" href="t1a02-List-threejs-river.html">
+      <span class="rowNum">t1a02</span>
+      <span class="rowMain"><span class="rowTitle">List &amp; Three.js</span><span class="rowDesc">t1a02-List-threejs-river.html</span></span>
+      <span class="tags"><span class="tag">3D</span></span>
+    </a>
+    <a class="indexRow" href="t1a03-plotlyjs-river.html">
+      <span class="rowNum">t1a03</span>
+      <span class="rowMain"><span class="rowTitle">Plotly.js</span><span class="rowDesc">t1a03-plotlyjs-river.html</span></span>
+      <span class="tags"><span class="tag">Charts</span></span>
+    </a>
+    <a class="indexRow" href="t1a04-mandelbrot-prompt-river.html">
+      <span class="rowNum">t1a04</span>
+      <span class="rowMain"><span class="rowTitle">Mandelbrot Prompt</span><span class="rowDesc">t1a04-mandelbrot-prompt-river.html</span></span>
+      <span class="tags"><span class="tag">Canvas</span></span>
+    </a>
+    <a class="indexRow" href="t1a05-input-output-by-river.html">
+      <span class="rowNum">t1a05</span>
+      <span class="rowMain"><span class="rowTitle">Input &amp; Output</span><span class="rowDesc">t1a05-input-output-by-river.html</span></span>
+      <span class="tags"><span class="tag">DOM</span></span>
+    </a>
+    <a class="indexRow" href="t1a06-proper-and-variables-river.html">
+      <span class="rowNum">t1a06</span>
+      <span class="rowMain"><span class="rowTitle">Proper &amp; Variables</span><span class="rowDesc">t1a06-proper-and-variables-river.html</span></span>
+      <span class="tags"><span class="tag">Variables</span></span>
+    </a>
+    <a class="indexRow" href="t1a07-decisions-by-river.html">
+      <span class="rowNum">t1a07</span>
+      <span class="rowMain"><span class="rowTitle">Decisions</span><span class="rowDesc">t1a07-decisions-by-river.html</span></span>
+      <span class="tags"><span class="tag">Logic</span></span>
+    </a>
+    <a class="indexRow" href="t1a08-loops-by-river2.html">
+      <span class="rowNum">t1a08</span>
+      <span class="rowMain"><span class="rowTitle">Loops</span><span class="rowDesc">t1a08-loops-by-river2.html</span></span>
+      <span class="tags"><span class="tag">Loops</span></span>
+    </a>
+    <a class="indexRow" href="t1a09-functions-by-river.html">
+      <span class="rowNum">t1a09</span>
+      <span class="rowMain"><span class="rowTitle">Functions</span><span class="rowDesc">t1a09-functions-by-river.html</span></span>
+      <span class="tags"><span class="tag">Functions</span></span>
+    </a>
+    <a class="indexRow" href="t1a10-events-by-river.html">
+      <span class="rowNum">t1a10</span>
+      <span class="rowMain"><span class="rowTitle">Events</span><span class="rowDesc">t1a10-events-by-river.html</span></span>
+      <span class="tags"><span class="tag">Events</span></span>
+    </a>
+    <a class="indexRow" href="t1a11-arrays-river.html">
+      <span class="rowNum">t1a11</span>
+      <span class="rowMain"><span class="rowTitle">Arrays</span><span class="rowDesc">t1a11-arrays-river.html</span></span>
+      <span class="tags"><span class="tag">Arrays</span></span>
+    </a>
+    <a class="indexRow" href="t1a12-objects-river.html">
+      <span class="rowNum">t1a12</span>
+      <span class="rowMain"><span class="rowTitle">Objects</span><span class="rowDesc">t1a12-objects-river.html</span></span>
+      <span class="tags"><span class="tag">Objects</span></span>
+    </a>
+    <a class="indexRow" href="t1a13-Classes-by-River.html">
+      <span class="rowNum">t1a13</span>
+      <span class="rowMain"><span class="rowTitle">Classes</span><span class="rowDesc">t1a13-Classes-by-River.html</span></span>
+      <span class="tags"><span class="tag">OOP</span></span>
+    </a>
+    <a class="indexRow" href="t1a14-extend-class-by-river.html">
+      <span class="rowNum">t1a14</span>
+      <span class="rowMain"><span class="rowTitle">Extend Class</span><span class="rowDesc">t1a14-extend-class-by-river.html</span></span>
+      <span class="tags"><span class="tag">OOP</span></span>
+    </a>
+  </div>
+
+  <h4>Term 2</h4>
+  <div class="indexList">
+    <a class="indexRow" href="t2a21-spy-by-fred.html">
+      <span class="rowNum">t2a21</span>
+      <span class="rowMain"><span class="rowTitle">Spy Cipher</span><span class="rowDesc">Encrypt and decrypt text messages.</span></span>
+      <span class="tags"><span class="tag">Strings</span></span>
+    </a>
+    <a class="indexRow" href="t2a22-local-storage-fred.html">
+      <span class="rowNum">t2a22</span>
+      <span class="rowMain"><span class="rowTitle">Local Storage</span><span class="rowDesc">To-do list saved in browser localStorage.</span></span>
+      <span class="tags"><span class="tag">Storage</span></span>
+    </a>
+    <a class="indexRow" href="t2a24-maze-fred.html">
+      <span class="rowNum">t2a24</span>
+      <span class="rowMain"><span class="rowTitle">Maze</span><span class="rowDesc">Navigate past walls to reach the goal.</span></span>
+      <span class="tags"><span class="tag">Collision</span></span>
+    </a>
+    <a class="indexRow" href="t2a25-wasd-score-fred.html">
+      <span class="rowNum">t2a25</span>
+      <span class="rowMain"><span class="rowTitle">WASD &amp; Score</span><span class="rowDesc">Keyboard movement with score tracking.</span></span>
+      <span class="tags"><span class="tag">Keyboard</span><span class="tag">Score</span></span>
+    </a>
+    <a class="indexRow" href="t2a26-bullet-fred.html">
+      <span class="rowNum">t2a26</span>
+      <span class="rowMain"><span class="rowTitle">Bullet</span><span class="rowDesc">Fire projectiles at targets to earn points.</span></span>
+      <span class="tags"><span class="tag">Projectiles</span></span>
+    </a>
+    <a class="indexRow" href="t2a27-random-fred.html">
+      <span class="rowNum">t2a27</span>
+      <span class="rowMain"><span class="rowTitle">Random</span><span class="rowDesc">Dodge a randomly wandering enemy.</span></span>
+      <span class="tags"><span class="tag">Timers</span></span>
+    </a>
+    <a class="indexRow" href="t2a28-bounce-fred.html">
+      <span class="rowNum">t2a28</span>
+      <span class="rowMain"><span class="rowTitle">Bounce</span><span class="rowDesc">Bounce off window boundaries to hit the goal.</span></span>
+      <span class="tags"><span class="tag">Physics</span></span>
+    </a>
+    <a class="indexRow" href="t2a29-flappy-fred.html">
+      <span class="rowNum">t2a29</span>
+      <span class="rowMain"><span class="rowTitle">Flappy</span><span class="rowDesc">Gravity and click-to-jump obstacle course.</span></span>
+      <span class="tags"><span class="tag">Gravity</span></span>
+    </a>
+  </div>
+
+  <footer class="siteFoot">
+    <span>River · <a href="https://github.com/MineCam-game/Game-Dev">GitHub</a></span>
+    <span>t1a02 – t2a29</span>
+  </footer>
 </main>
 
 <script>
@@ -406,6 +283,5 @@ function myToggleTheme() {
   try { localStorage.setItem('river-theme', myNext); } catch (myError) {}
 }
 </script>
-
 </body>
 </html>
